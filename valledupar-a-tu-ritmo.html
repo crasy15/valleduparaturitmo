@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valledupar a tu ritmo</title>
+<style>
+:root{--ink:#10242B;--river:#1F7A8C;--sun:#F2B134;--bg:#EDF2F1;--card:#fff;--muted:#5B6B70;--line:#D4DEDC}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{background:var(--ink);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{font-weight:800;font-size:1.1rem;letter-spacing:.2px}
+.bar nav{display:flex;gap:18px;font-size:.95rem}
+.bar nav a{text-decoration:none;opacity:.85}
+.bar nav a:hover{opacity:1;text-decoration:underline}
+.edad{display:flex;align-items:center;gap:8px;font-size:.9rem;background:#ffffff14;padding:6px 12px;border-radius:999px;cursor:pointer}
+.hero{padding:36px 0 44px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 12px;max-width:16ch;letter-spacing:-1px}
+.hero p{margin:0 0 26px;max-width:56ch;color:#C9D8DB}
+.metas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.meta{all:unset;box-sizing:border-box;cursor:pointer;background:#ffffff12;border:2px solid #ffffff26;border-radius:14px;padding:16px;color:#fff}
+.meta strong{display:block;font-size:1.05rem}
+.meta span{font-size:.88rem;color:#C9D8DB}
+.meta:hover{background:#ffffff1f}
+.meta[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.meta[aria-pressed=true] span{color:#3a2c07}
+section{padding:36px 0}
+h2{font-size:1.6rem;margin:0 0 6px;letter-spacing:-.4px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+.vacio,.aviso{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted)}
+.aviso{border-color:var(--sun);color:var(--ink)}
+.rutas{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.ruta{background:var(--card);border-radius:16px;padding:20px;border:1px solid var(--line)}
+.ruta h3{margin:0;font-size:1.1rem}
+.dur{color:var(--muted);font-size:.9rem;margin:2px 0 14px}
+.pasos{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--river)}
+.paso{position:relative;padding:0 0 16px 14px}
+.paso:last-child{padding-bottom:0}
+.paso::before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--card);border:3px solid var(--river)}
+.paso b{display:block}
+.det{font-size:.88rem;color:var(--muted)}
+.como{display:inline-block;margin-top:4px;font-size:.85rem;font-weight:700;color:var(--river)}
+.nota{font-size:.82rem;color:var(--muted);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lugar{background:var(--card);border-radius:12px;padding:16px 16px 16px 18px;border:1px solid var(--line);border-left-width:6px}
+.lugar h3{margin:0 0 2px;font-size:1rem}
+.tag{font-size:.82rem;font-weight:700}
+.dato{font-size:.85rem;color:var(--muted);margin-top:6px}
+.foto{aspect-ratio:16/9;border-radius:8px;overflow:hidden;margin:0 0 10px;background:var(--line)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.falta{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;height:100%;padding:8px;font-size:.72rem;color:#fff;word-break:break-all}
+.paso .foto{max-width:260px;margin:6px 0 4px}
+.extra{background:var(--ink);color:#fff;border-radius:16px;padding:24px}
+.extra h2{color:var(--sun)}
+.extra ul{padding-left:18px;margin:8px 0}
+.extra .sub{color:#C9D8DB}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="bar">
+   <div class="brand">Valledupar a tu ritmo</div>
+   <nav aria-label="Secciones"><a href="#rutas">Rutas</a><a href="#explorar">Explorar</a><a href="#extras">Un día más</a></nav>
+   <label class="edad"><input type="checkbox" id="adulto"> Soy mayor de 18 años</label>
+  </div>
+  <div class="hero">
+   <h1>¿Qué haces hoy en Valledupar?</h1>
+   <p>Elige tu plan y te mostramos rutas listas, con horario y cómo llegar, para que no tengas que preguntar. Pensado para quien viene por trabajo y tiene poco tiempo.</p>
+   <div class="metas" id="metas" role="group" aria-label="Elige tu plan"></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section id="rutas" aria-live="polite">
+  <h2>Tus rutas</h2>
+  <p class="sub">Cada ruta combina lugares en un orden sugerido. Los traslados dentro de la ciudad suelen ser de 15 a 20 minutos.</p>
+  <div id="rutas-out"><div class="vacio">Elige un plan arriba para ver dos o tres rutas.</div></div>
+ </section>
+
+ <section id="explorar">
+  <h2>Explorar por categoría</h2>
+  <p class="sub" id="explorar-sub"></p>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+  <div class="grid" id="grid"></div>
+  <p class="aviso" id="aviso-edad" hidden>Marca “Soy mayor de 18 años” arriba para ver discotecas. Es solo un filtro de la página; no se guarda ningún dato.</p>
+ </section>
+
+ <section id="extras">
+  <div class="extra">
+   <h2>Si te quedas un día más</h2>
+   <p class="sub">Escapadas cerca de Valledupar. Los tiempos de viaje y el transporte están por verificar antes de publicar.</p>
+   <ul>
+    <li><b>Manaure, Balcón del Cesar</b> – tiempo de viaje: por verificar</li>
+    <li><b>Pueblo Bello</b> – tiempo de viaje: por verificar</li>
+    <li><b>San Diego</b> – tiempo de viaje: por verificar</li>
+   </ul>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  Versión piloto. Los horarios y direcciones marcados como “por verificar” se confirmarán visitando cada lugar y revisando sus redes oficiales; cada ficha mostrará la fecha de última revisión. Las combinaciones de las rutas son una propuesta inicial.
+ </div>
+</footer>
+
+<script>
+const CATS = {
+  tur:{n:"Turístico",c:"#1F7A8C"},
+  museo:{n:"Museo",c:"#5B4B8A"},
+  alm:{n:"Almuerzo típico",c:"#C98A0B"},
+  cena:{n:"Cena",c:"#7A3E65"},
+  disco:{n:"Discoteca",c:"#B3263E"},
+  calma:{n:"Plan tranquilo",c:"#3C7A4A"}
+};
+const LUGARES = [
+  ["Plaza Alfonso López","tur"],["Casa de Beto Murgas (Museo del Acordeón)","museo"],["Parque de la Leyenda Vallenata","tur"],
+  ["Sirena del Río Guatapurí","tur"],["Centro Histórico y Callejón del Purrututú","tur"],["Balneario del Río Guatapurí","tur"],["Parque de la Provincia","tur"],
+  ["Museo del Compositor","museo"],["Museo Cocha Molina","museo"],["Huellas del Maestro","museo"],["Museo del Arte de Valledupar y Casa de Mamavila","museo"],
+  ["Rey del Verso","alm"],["Tutumazo el Gordo","alm"],["El Calderito","alm"],["Palo de Mango","alm"],["Compachipuco","alm"],
+  ["La Martina","cena"],["Dalila","cena"],["Alparrilla","cena"],["Galeón","cena"],["Ankara","cena"],["Cipriano","cena"],["Cataleya","cena"],
+  ["Las Chelas DLG","disco"],["Eclipse","disco"],["La Bonita","disco"],["Medallo","disco"],["Hora de Beber","disco"],
+  ["Piso 3 Bar","calma"],["La Bodeguita","calma"]
+].map(([nombre,cat,extra])=>({nombre,cat,...(extra||{})}));
+/* Para dar datos propios a un lugar, agrega un tercer valor, por ejemplo:
+   ["Plaza Alfonso López","tur",{horario:"Abierta las 24 horas",direccion:"Calle 16 con carrera 5",revision:"30 nov 2026"}] */
+const hor = l => l.horario || HORARIO[l.cat];
+const dir = l => l.direccion || "por verificar";
+const rev = l => l.revision || "pendiente";
+
+const HORARIO = {
+  tur:"Horario: por verificar",
+  museo:"Días y horario de apertura: por verificar",
+  alm:"11:00 a. m. a 3:30 p. m. (aproximado, por verificar)",
+  cena:"Cierra hacia las 10:00 p. m. (por verificar)",
+  disco:"Cierra hacia las 2:00 a. m. (por verificar)",
+  calma:"Horario: por verificar"
+};
+
+const METAS = [
+  {id:"dia",t:"Conocer Valledupar",s:"De día, lugares emblemáticos",rutas:[
+    {t:"Centro y cultura",d:"Medio día",p:["Plaza Alfonso López","Centro Histórico y Callejón del Purrututú","Casa de Beto Murgas (Museo del Acordeón)"]},
+    {t:"Río y leyenda",d:"Medio día",p:["Sirena del Río Guatapurí","Balneario del Río Guatapurí","Parque de la Leyenda Vallenata"]},
+    {t:"Parque y plaza",d:"Unas 2 horas",p:["Parque de la Provincia","Plaza Alfonso López"]}
+  ]},
+  {id:"museos",t:"Visitar museos",s:"De día, música, memoria y arte",rutas:[
+    {t:"Ruta de museos",d:"Medio día o más",p:["Casa de Beto Murgas (Museo del Acordeón)","Museo del Compositor","Museo Cocha Molina","Huellas del Maestro","Museo del Arte de Valledupar y Casa de Mamavila"]}
+  ]},
+  {id:"almuerzo",t:"Almorzar comida típica",s:"Almuerzo y un plan después",rutas:[
+    {t:"Almuerzo y museo",d:"Tarde",p:["Palo de Mango","Casa de Beto Murgas (Museo del Acordeón)"]},
+    {t:"Almuerzo y río",d:"Tarde",p:["Tutumazo el Gordo","Balneario del Río Guatapurí"]},
+    {t:"Almuerzo y leyenda",d:"Tarde",p:["Compachipuco","Parque de la Leyenda Vallenata"]}
+  ]},
+  {id:"baile",t:"Cenar y salir a bailar",s:"Noche, solo mayores de 18",adulto:true,rutas:[
+    {t:"Cena y baile 1",d:"Noche",p:["La Martina","Eclipse"]},
+    {t:"Cena y baile 2",d:"Noche",p:["Alparrilla","Las Chelas DLG"]},
+    {t:"Cena y baile 3",d:"Noche",p:["Cataleya","La Bonita"]}
+  ]},
+  {id:"calma",t:"Cenar y algo tranquilo",s:"Noche, planes suaves",rutas:[
+    {t:"Cena y bar",d:"Noche",p:["Dalila","Piso 3 Bar"]},
+    {t:"Cena y terraza",d:"Noche",p:["Ankara","La Bodeguita"]},
+    {t:"Cena y brindis",d:"Noche",p:["Cipriano","Piso 3 Bar"]}
+  ]}
+];
+
+let adulto = false, metaActual = null, catActual = "todos";
+const $ = id => document.getElementById(id);
+const mapa = n => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(n + " Valledupar");
+const buscar = n => LUGARES.find(l => l.nombre === n);
+const slug = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const foto = l => {
+  const ruta = "img/" + slug(l.nombre) + ".jpg";
+  return `<div class="foto"><img src="${ruta}" alt="${l.nombre}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=falta style=background:${CATS[l.cat].c}>Falta la foto: ${ruta}</div>'"></div>`;
+};
+
+function pintarMetas(){
+  $("metas").innerHTML = METAS.map(m =>
+    `<button class="meta" data-id="${m.id}" aria-pressed="${metaActual===m.id}"><strong>${m.t}</strong><span>${m.s}</span></button>`
+  ).join("");
+}
+
+function pintarRutas(){
+  const out = $("rutas-out");
+  const m = METAS.find(x => x.id === metaActual);
+  if(!m){ out.innerHTML = '<div class="vacio">Elige un plan arriba para ver dos o tres rutas.</div>'; return; }
+  if(m.adulto && !adulto){ out.innerHTML = '<div class="aviso">Este plan es para mayores de 18 años. Marca la casilla de arriba para verlo. Es solo un filtro; no se guarda ningún dato.</div>'; return; }
+  out.innerHTML = '<div class="rutas">' + m.rutas.map(r => `
+    <article class="ruta"><h3>${r.t}</h3><div class="dur">${r.d}</div>
+    <ol class="pasos">${r.p.map(n => { const l = buscar(n); return `
+      <li class="paso"><b>${n}</b>${foto(l)}
+      <div class="det">${CATS[l.cat].n} · ${hor(l)}</div>
+      <div class="det">Dirección: ${dir(l)} · Última revisión: ${rev(l)}</div>
+      <a class="como" href="${mapa(n)}" target="_blank" rel="noopener">Cómo llegar</a></li>`; }).join("")}</ol>
+    <div class="nota">Orden sugerido. Tiempos de traslado por verificar.</div></article>`).join("") + '</div>';
+}
+
+function pintarChips(){
+  const todos = [["todos","Todos"]].concat(Object.entries(CATS).map(([k,v]) => [k,v.n]));
+  $("chips").innerHTML = todos.map(([k,n]) =>
+    `<button class="chip" data-cat="${k}" aria-pressed="${catActual===k}">${n}</button>`).join("");
+}
+
+function pintarGrid(){
+  const lista = LUGARES.filter(l => (catActual==="todos" || l.cat===catActual) && (adulto || l.cat!=="disco"));
+  $("aviso-edad").hidden = !(!adulto && (catActual==="disco" || catActual==="todos"));
+  $("explorar-sub").textContent = lista.length + " lugares. Cada ficha mostrará la fecha de última revisión cuando esté verificada.";
+  $("grid").innerHTML = lista.map(l => `
+    <article class="lugar" style="border-left-color:${CATS[l.cat].c}">
+      ${foto(l)}<h3>${l.nombre}</h3><div class="tag" style="color:${CATS[l.cat].c}">${CATS[l.cat].n}</div>
+      <div class="dato">${hor(l)}</div>
+      <div class="dato">Dirección: ${dir(l)} · Última revisión: ${rev(l)}</div>
+      <a class="como" href="${mapa(l.nombre)}" target="_blank" rel="noopener">Cómo llegar</a>
+    </article>`).join("");
+}
+
+$("metas").addEventListener("click", e => {
+  const b = e.target.closest(".meta"); if(!b) return;
+  metaActual = b.dataset.id; pintarMetas(); pintarRutas();
+  $("rutas").scrollIntoView({behavior:"smooth"});
+});
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  catActual = b.dataset.cat; pintarChips(); pintarGrid();
+});
+$("adulto").addEventListener("change", e => { adulto = e.target.checked; pintarRutas(); pintarGrid(); });
+
+pintarMetas(); pintarChips(); pintarGrid();
+</script>
+</body>
+</html>

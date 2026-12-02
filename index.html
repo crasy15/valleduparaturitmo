@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valledupar a tu ritmo — Guía práctica de la ciudad</title>
+  <meta name="description" content="Rutas listas, mapa interactivo, sabores locales, clima y consejos prácticos para conocer Valledupar aunque tengas poco tiempo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="folk-ribbon" aria-hidden="true"></div>
+  <div class="nav-bar-wrap">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#">
+        <span id="site-brand-title">Valledupar a tu ritmo</span>
+        <span class="brand-sub" id="site-brand-sub">Cesar</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Secciones">
+        <a href="#rutas">Rutas</a>
+        <a href="#explorar">Lugares</a>
+        <a href="#mapa">Mapa</a>
+        <a href="#sabores">Sabores</a>
+        <a href="#cultura">Cultura</a>
+        <a href="#consejos">Consejos</a>
+      </nav>
+
+      <div class="nav-actions">
+        <label class="age-toggle">
+          <input type="checkbox" id="adulto">
+          <span>+18 años</span>
+        </label>
+        <button type="button" class="btn-my-route" id="open-my-route">
+          <span>Mi Ruta</span>
+          <span class="badge-count" id="my-route-count">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero-section">
+    <div class="wrap">
+      <div class="hero-split">
+        <div class="hero-copy">
+          <div class="hero-kicker" id="site-hero-kicker">Guía local · Valledupar, Cesar</div>
+          <h1 id="site-hero-title">¿Qué haces hoy en Valledupar?</h1>
+          <p class="hero-lead" id="site-hero-lead">
+            Rutas directas, con horarios y cómo llegar, pensadas para quien viene por trabajo o tiene pocas horas libres y quiere conocer la ciudad sin dar vueltas.
+          </p>
+          <div class="weather-bar" id="weather-widget" aria-live="polite">
+            <span class="weather-tip">Cargando clima actual de Valledupar...</span>
+          </div>
+        </div>
+
+        <figure class="hero-photo-frame" style="margin:0;">
+          <img src="img/hero-guatapuri.jpg" alt="Río Guatapurí al atardecer con árboles de mango y la Sierra Nevada al fondo">
+          <figcaption class="hero-photo-caption" id="site-hero-caption">Río Guatapurí y estribaciones de la Sierra Nevada al caer la tarde.</figcaption>
+        </figure>
+      </div>
+
+      <div class="plan-bar-label">Elige el plan según tu tiempo y momento del día:</div>
+      <div class="metas-grid" id="metas" role="group" aria-label="Elige tu plan"></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="rutas" class="section" aria-live="polite">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2>Tus rutas sugeridas</h2>
+            <p class="section-sub">Los traslados dentro de la ciudad suelen tomar entre 15 y 20 minutos. Marca tus paradas, compártelas por WhatsApp o pásalas a "Mi Ruta".</p>
+          </div>
+        </div>
+        <div id="rutas-out"></div>
+      </div>
+    </section>
+
+    <section id="explorar" class="section section-alt">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2>Explorar lugares</h2>
+            <p class="section-sub" id="explorar-sub"></p>
+          </div>
+        </div>
+
+        <div class="explore-toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Buscar lugar, museo, restaurante... (pulsa /)"
+              aria-label="Buscar lugares"
+            >
+            <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda" hidden>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+
+          <select id="sort-select" class="sort-select" aria-label="Ordenar lugares">
+            <option value="default">Orden sugerido</option>
+            <option value="az">Nombre (A–Z)</option>
+            <option value="cat">Categoría</option>
+          </select>
+        </div>
+
+        <div class="filter-pills-row">
+          <select id="time-filter" class="sort-select" aria-label="Filtrar por tiempo disponible">
+            <option value="todos">Tiempo: cualquiera</option>
+            <option value="1-2h">1 a 2 horas</option>
+            <option value="medio-dia">Medio día</option>
+            <option value="noche">Plan de noche</option>
+          </select>
+
+          <select id="budget-filter" class="sort-select" aria-label="Filtrar por presupuesto">
+            <option value="todos">Presupuesto: cualquiera</option>
+            <option value="libre">Acceso libre</option>
+            <option value="$">Económico ($)</option>
+            <option value="$$">Moderado ($$)</option>
+            <option value="$$$">Noche / alto ($$$)</option>
+          </select>
+
+          <label class="open-now-toggle">
+            <input type="checkbox" id="open-now-toggle">
+            <span>Abierto ahora (aprox.)</span>
+          </label>
+        </div>
+
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+        <div class="places-grid" id="grid"></div>
+        <div class="notice-box" id="aviso-edad" hidden>
+          <span>Activa "+18 años" en la barra superior para ver discotecas. Es solo un filtro visual; no se guarda ningún dato.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="mapa" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2>Mapa interactivo de Valledupar</h2>
+            <p class="section-sub">Visualiza los puntos de la ciudad o traza el recorrido de tu "Mi Ruta" conectando parada por parada.</p>
+          </div>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="map-mode-group" role="group" aria-label="Modo del mapa">
+            <button type="button" class="chip" id="map-mode-all" aria-pressed="true">Todos los lugares</button>
+            <button type="button" class="chip" id="map-mode-route" aria-pressed="false">Ver Mi Ruta trazada</button>
+          </div>
+          <span class="map-hint" id="map-hint"></span>
+        </div>
+
+        <div id="valledupar-map" class="map-frame"></div>
+      </div>
+    </section>
+
+    <section id="sabores" class="section section-alt">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2>Sabores y zonas de la ciudad</h2>
+            <p class="section-sub">Qué pedir al mediodía si es tu primera visita y cómo se reparten los principales sectores de Valledupar.</p>
+          </div>
+        </div>
+
+        <div class="editorial-two-col">
+          <article class="food-feature-card">
+            <div class="food-feature-photo">
+              <img src="img/gastronomia-tipica.jpg" alt="Almuerzo típico con sancocho, arroz, patacones y jugo de corozo">
+            </div>
+            <div class="dish-list" id="dishes-list"></div>
+            <div style="padding: 0 20px 18px;">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-filter-lunch">
+                Ver restaurantes de almuerzo típico
+              </button>
+            </div>
+          </article>
+
+          <div>
+            <div class="zones-stack" id="zones-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cultura" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2>Cultura y música vallenata</h2>
+            <p class="section-sub">Los cuatro aires tradicionales del vallenato, fechas clave del calendario y recuerdos artesanales para llevar.</p>
+          </div>
+        </div>
+
+        <div class="airs-grid" id="airs-grid"></div>
+
+        <div class="editorial-two-col">
+          <div class="culture-box">
+            <h3>Fechas y eventos clave</h3>
+            <div class="dish-list" style="padding:0;" id="dates-list"></div>
+          </div>
+          <div class="culture-box">
+            <h3>Recuerdos auténticos</h3>
+            <div class="dish-list" style="padding:0;" id="souvenirs-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="consejos" class="section section-alt">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2>Datos útiles, emergencias y transporte</h2>
+            <p class="section-sub">Información práctica para moverte con tranquilidad por la ciudad.</p>
+          </div>
+        </div>
+
+        <div class="tips-grid" id="tips-grid"></div>
+
+        <div class="section-header" style="margin-top: 8px;">
+          <div>
+            <h2 style="font-size: 1.4rem;">Emergencias y transporte confiable</h2>
+          </div>
+        </div>
+        <div class="emergency-grid" id="emergency-grid" style="margin-bottom: 32px;"></div>
+
+        <div class="section-header">
+          <div>
+            <h2 style="font-size: 1.4rem;">Preguntas frecuentes</h2>
+          </div>
+        </div>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <section id="extras" class="section">
+      <div class="wrap">
+        <div class="extra-banner">
+          <h2>Si te quedas un día más</h2>
+          <p class="section-sub">Escapadas cerca de Valledupar. Los tiempos de viaje y el transporte están por verificar antes de publicar.</p>
+          <div class="daytrips-grid" id="daytrips-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div id="site-footer-note">
+        Guía piloto de Valledupar. Los horarios, direcciones, coordenadas referenciales y tiempos de viaje marcados como “por verificar” se irán confirmando directamente en cada lugar; cada ficha mostrará su fecha de última revisión.
+      </div>
+      <div class="footer-bottom-row">
+        <span>Tus favoritos y tu ruta personalizada se guardan únicamente en el navegador de este dispositivo.</span>
+        <button type="button" class="footer-admin-link" id="open-admin">Acceso propietario</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Ficha de Lugar -->
+  <div class="modal-backdrop" id="place-modal" role="dialog" aria-modal="true" aria-label="Detalle del lugar" hidden>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar ficha">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Drawer lateral Mi Ruta -->
+  <div class="drawer-backdrop" id="my-route-drawer" role="dialog" aria-modal="true" aria-label="Mi Ruta personalizada" hidden>
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <h2>Mi Ruta personalizada</h2>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Cerrar Mi Ruta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="drawer-content" id="drawer-list"></div>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-primary" id="drawer-copy" style="flex:1;">
+          Copiar enlace
+        </button>
+        <button type="button" class="btn btn-ghost" id="drawer-whatsapp">
+          WhatsApp
+        </button>
+        <button type="button" class="btn btn-outline" id="drawer-clear">
+          Limpiar
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Panel Administrador -->
+  <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-label="Panel de administración" hidden>
+    <div class="admin-modal-panel">
+      <div class="admin-header">
+        <h2>Panel de administración</h2>
+        <button type="button" class="icon-btn" id="admin-close" aria-label="Cerrar panel de administración">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="admin-body" id="admin-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

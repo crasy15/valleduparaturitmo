@@ -1,0 +1,38 @@
+:root {
+  /* Paleta folclórica de Valledupar: Cañaguate dorado, acordeón caribe, verde mango/Guatapurí y papel sombrero vueltiao */
+  --ink: #1E1A15;
+  --ink-soft: #383026;
+  --forest: #144D3D;
+  --forest-soft: #E5F1EC;
+  --terracotta: #C03B24;
+  --terracotta-soft: #FCECE8;
+  --ochre: #E29E12;
+  --ochre-soft: #FDF4DC;
+  --river: #1D6F82;
+  --bg: #FBF6EC;
+  --bg-alt: #F3E9D6;
+  --card: #FFFDF8;
+  --muted: #655B4E;
+  --line: #E4D7C1;
+  --line-strong: #CBBBA0;
+  --danger: #B02436;
+  --success: #1F6E43;
+
+  /* Tipografía editorial */
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Radios y sombras sutiles */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 3px rgba(30, 26, 21, 0.06);
+  --shadow-md: 0 8px 24px rgba(30, 26, 21, 0.09);
+  --shadow-lg: 0 18px 44px rgba(30, 26, 21, 0.18);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms;
+  --t-med: 240ms;
+}
